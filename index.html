@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PAT-310 written prep</title>
+<meta name="claude:search" content="A study website for a third-year pathology and pharmacology written exam. You learn each question by recalling first, revealing the lecturer's model answer and rating yourself; spaced repetition, practice exams and a day-by-day plan follow. Clean white and emerald medical look with priority levels, progress bars and a dark mode. Also called a flashcard trainer, revision planner or question bank.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#04140d);--p1:light-dark(#f4faf7,#0a2219);--p2:light-dark(#e6f4ee,#10301f);--ln:light-dark(#cfe5da,#1d4733);--ink:light-dark(#0c1a14,#e8f5ee);--mu:light-dark(#4d6359,#9dbcad);--em:#00a86b;--em2:light-dark(#007a4e,#3ddc97);--pk:light-dark(#ffd6e0,#4a1d2a);--pki:light-dark(#7a1730,#ffc2d1);--l1:light-dark(#c8102e,#ff6b81);--l2:light-dark(#b45309,#fbbf24);--l3:light-dark(#64748b,#94a3b8);--mk:light-dark(#fff1a8,#5b4a00)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,-apple-system,Segoe UI,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid var(--em);outline-offset:2px}
+h1,h2,h3{line-height:1.1;margin:0}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px}
+.mu{color:var(--mu)}
+mark{background:var(--mk);color:inherit;border-radius:3px;padding:0 2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--em);color:#fff;position:sticky;top:0;z-index:5}
+.hb{display:flex;align-items:center;gap:10px;padding:8px 16px;max-width:980px;margin:0 auto}
+.logo{font-weight:800;font-size:17px;white-space:nowrap}
+nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;flex:1}
+nav::-webkit-scrollbar{display:none}
+nav a{flex:none;text-decoration:none;color:#e9fff5;font-size:15px;font-weight:600;padding:8px 11px;border-radius:8px;min-height:44px;display:flex;align-items:center;gap:6px}
+nav a.on{background:#fff;color:#04140d}
+nav a .ct{font-size:12px;background:#04140d;color:#fff;border-radius:20px;padding:0 7px}
+#thm{color:#fff;min-width:44px;min-height:44px;border-radius:8px;font-weight:700;border:1px solid rgba(255,255,255,.6);padding:0 12px}
+@media(max-width:640px){.logo{display:none}}
+</style>
+<header><div class="hb"><div class="logo">PAT-310 written</div><nav id="nav"></nav><button id="thm" aria-label="Switch light or dark">Dark</button></div></header>
+
+<style>
+main{padding:20px 0 70px}
+.card{background:var(--p1);border:1px solid var(--ln);border-radius:14px;padding:18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:10px;background:var(--p2);border:1px solid var(--ln);font-weight:700;text-decoration:none;color:var(--ink)}
+.btn.pri{background:var(--em);border-color:var(--em);color:#fff}
+.btn.pk{background:var(--pk);border-color:var(--pk);color:var(--pki)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.sm{min-height:38px;padding:0 12px;font-size:14px}
+.chip{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:600;padding:2px 9px;border-radius:20px;border:1px solid var(--ln);color:var(--mu);white-space:nowrap}
+.L1{color:#fff;background:var(--l1);border-color:var(--l1)}
+.L2{color:#fff;background:var(--l2);border-color:var(--l2)}
+.L3{color:#fff;background:var(--l3);border-color:var(--l3)}
+:root[data-theme=dark] .L1,:root[data-theme=dark] .L2,:root[data-theme=dark] .L3{color:#04140d}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .L1,:root:not([data-theme=light]) .L2,:root:not([data-theme=light]) .L3{color:#04140d}}
+.bar{height:10px;background:var(--p2);border-radius:8px;overflow:hidden;display:flex}
+.bar i{display:block;height:100%}
+.g{display:grid;gap:14px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.loading{padding:60px 0;text-align:center;color:var(--mu)}
+h2{font-size:24px;margin-bottom:10px}
+h3{font-size:18px}
+select,input[type=text],input[type=search],textarea{background:var(--bg);border:1px solid var(--ln);border-radius:10px;padding:9px 11px;min-height:44px;font-size:16px}
+textarea{width:100%;min-height:110px;resize:vertical}
+</style>
+<main><div class="wrap" id="app"><div class="loading" id="ld">Loading the question bank…</div></div></main>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px}
+@media(max-width:780px){.hero{grid-template-columns:minmax(0,1fr)}}
+.big{font-size:48px;font-weight:800;line-height:1}
+.count{background:var(--pk);color:var(--pki);border-radius:14px;padding:18px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media(max-width:560px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.st{background:var(--p1);border:1px solid var(--ln);border-radius:12px;padding:12px}
+.st b{display:block;font-size:28px;font-weight:800;line-height:1.1}
+.st span{font-size:13px;color:var(--mu)}
+.lvrow{display:grid;grid-template-columns:90px minmax(0,1fr) 70px;gap:10px;align-items:center;margin:8px 0}
+.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:13px;color:var(--mu)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.days{display:flex;gap:6px;align-items:flex-end;height:90px}
+.days div{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;color:var(--mu);justify-content:flex-end;height:100%}
+.days i{display:block;width:100%;background:var(--em);border-radius:5px 5px 0 0;min-height:3px}
+.srcs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(max-width:600px){.srcs{grid-template-columns:minmax(0,1fr)}}
+.src{border-left:6px solid var(--em);background:var(--p1);border-radius:10px;padding:12px 14px}
+</style>
+
+<style>
+/* study view */
+.qhead{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:10px}
+.qtext{font-size:22px;font-weight:700;line-height:1.3;margin:6px 0 12px}
+.hint{background:var(--p2);border-radius:10px;padding:10px 12px;font-size:15px;color:var(--mu);margin-bottom:12px}
+.ans{border-top:2px solid var(--em);margin-top:14px;padding-top:14px}
+.ans p{margin:6px 0}
+.steps{list-style:none;margin:6px 0 10px;padding:0;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:6px 10px 6px 40px;margin:4px 0;background:var(--bg);border:1px solid var(--ln);border-radius:9px}
+.steps li::before{content:counter(s);position:absolute;left:8px;top:6px;width:24px;height:24px;border-radius:50%;background:var(--em);color:#fff;font-weight:700;font-size:13px;display:grid;place-items:center}
+.steps li+li{margin-top:16px}
+.steps li+li::after{content:"↓";position:absolute;left:14px;top:-19px;color:var(--em2);font-weight:800}
+.kp{background:var(--pk);color:var(--pki);border-radius:10px;padding:10px 12px;margin:8px 0;font-weight:600}
+.kw{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.kw span{background:var(--mk);border-radius:6px;padding:1px 8px;font-size:14px;font-weight:600}
+.alt{margin-top:14px;border:1px dashed var(--ln);border-radius:12px;padding:12px}
+.alt h4{margin:0 0 6px;font-size:15px}
+.ph{font-weight:700;color:var(--em2)}
+.pl{margin:3px 0}
+.pl.b1{padding-left:14px}
+.orig{margin:10px 0;border:1px solid var(--ln);border-radius:10px;overflow:hidden;background:#fff}
+.orig img{display:block;width:100%;height:auto;cursor:zoom-in}
+.rate{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:16px}
+@media(max-width:620px){.rate{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.rate button{min-height:58px;border-radius:12px;border:2px solid var(--ln);background:var(--bg);font-weight:700;font-size:14px;line-height:1.2;padding:6px}
+.rate button.sug{border-color:var(--em)}
+.r0{color:var(--l1)}.r1{color:var(--l2)}.r2{color:var(--em2)}.r3{color:var(--em2)}
+.prog{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--mu);margin-bottom:8px}
+.opt{display:block;width:100%;text-align:left;border:2px solid var(--ln);background:var(--bg);border-radius:12px;padding:12px 14px;margin:8px 0;min-height:48px;line-height:1.4}
+.opt.ok{border-color:var(--em);background:var(--p2)}
+.opt.no{border-color:var(--l1)}
+.opt small{display:block;color:var(--mu);margin-top:4px}
+.cz{display:inline-block;width:9em;min-height:34px;padding:2px 8px;border-radius:7px;border:1px solid var(--ln);background:var(--bg);font-size:16px}
+.cz.ok{border-color:var(--em);background:var(--p2)}.cz.no{border-color:var(--l1)}
+.chk{list-style:none;padding:0;margin:8px 0;display:flex;flex-wrap:wrap;gap:6px}
+.chk li{border:1px solid var(--ln);border-radius:8px;padding:3px 9px;font-size:14px}
+.chk li.y{background:var(--p2);border-color:var(--em)}
+.lb{position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:20;overflow:auto;display:none}
+.lb.on{display:block}
+.lb img{display:block;margin:50px auto 20px;background:#fff;max-width:none}
+.lbb{position:fixed;top:8px;right:8px;display:flex;gap:6px;z-index:21}
+.lbb button{background:#fff;color:#000;min-height:44px;padding:0 14px;border-radius:10px;font-weight:700}
+</style>
+<div class="lb" id="lb" role="dialog" aria-label="Original page view"><div class="lbb"><button id="lbz">Zoom</button><button id="lbx">Close</button></div><img id="lbi" alt="Original model answer from the lecturer's file"></div>
+
+<style>
+.plan .day{margin-bottom:16px}
+.blk{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--ln);border-radius:12px;margin:8px 0;background:var(--bg)}
+.blk.done{opacity:.6}
+.blk.now{border:2px solid var(--em)}
+.blk input{width:22px;height:22px;accent-color:var(--em)}
+.list .it{border-bottom:1px solid var(--ln);padding:10px 0}
+.list summary{cursor:pointer;list-style:none}
+.list summary::-webkit-details-marker{display:none}
+.filters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:10px 0}
+@media(max-width:640px){.filters{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media(max-width:640px){.tiles{grid-template-columns:minmax(0,1fr)}}
+.tile{text-align:left;border:1px solid var(--ln);background:var(--p1);border-radius:12px;padding:14px;min-height:96px}
+.tile b{display:block;font-size:17px}
+.tile span{font-size:14px;color:var(--mu)}
+.res td,.res th{padding:6px 8px;border-bottom:1px solid var(--ln);text-align:left;vertical-align:top}
+.res{border-collapse:collapse;width:100%;font-size:15px}
+</style>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KEY='pw310_written_v1';
+const EXAM=new Date(2026,11,22,9,0);
+const SRC={'Y-MOA':'Dr Yasser · MOA & Uses','Y-EW':'Dr Yasser · Explain Why','MO':'Dr Moussa · Explain','NE':'Dr El Nemr · Patho Written'};
+const STN={new:'New',learning:'Learning',revise:'Needs revision',almost:'Almost mastered',mastered:'Mastered'};
+const STC={new:'var(--ln)',learning:'#60a5fa',revise:'var(--l1)',almost:'var(--l2)',mastered:'var(--em)'};
+const RATE=['Didn’t understand','Understood, couldn’t memorize','Remembered with difficulty','Remembered easily'];
+const IV=[10,60,180,480,960,1440,2880,4320];
+let C=[],BY={},S,SES=null,EX=null;
+
+/* ---------- state ---------- */
+const blank=()=>({v:1,c:{},act:{},ex:[],blk:{},theme:'',upd:0});
+function load(){try{const t=localStorage.getItem(KEY);S=t?Object.assign(blank(),JSON.parse(t)):blank()}catch(e){S=blank()}}
+function save(){S.upd=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}schedSync()}
+const cs=id=>S.c[id]||{s:'new',k:0,d:0,r:0,l:0,t:0,h:[]};
+const today=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+function rate(id,g){
+  const c=Object.assign({h:[]},cs(id)),now=Date.now(),cd=BY[id];
+  c.r=(c.r||0)+1;c.t=now;c.h=(c.h||[]).concat(g).slice(-8);
+  if(g<=1){if(c.s!=='new')c.l=(c.l||0)+1;c.k=0;c.s='revise';c.d=now+(g===0?5:10)*60e3}
+  else{c.k=(c.k||0)+(g===3?2:1);c.s=c.k>=5?'mastered':c.k>=3?'almost':'learning';
+    const f=cd.lvl===1?.6:cd.lvl===2?1:1.5;c.d=now+IV[Math.min(c.k,7)]*f*60e3}
+  S.c[id]=c;const t=today();S.act[t]=(S.act[t]||0)+1;save();
+}
+/* ---------- optional sync to the signed-in account ---------- */
+let db=null,uid=null,syncT=null;
+function schedSync(){if(!db)return;clearTimeout(syncT);syncT=setTimeout(push,2500)}
+const PARTS=['YM','YE','MO','NE','misc'];
+const pof=id=>id.slice(0,2);
+function partObj(p){if(p==='misc'){const{c,...r}=S;return r}const o={};for(const id in S.c)if(pof(id)===p)o[id]=S.c[id];return o}
+async function push(){try{for(const p of PARTS)await db.doc('data/users/'+uid+'/'+p).set({upd:S.upd,json:JSON.stringify(partObj(p))})}catch(e){}}
+async function initSync(){try{if(!window.claude?.use)return;const u=await window.claude.use('user'),d=await window.claude.use('db');if(!u||!d)return;uid=await u.id();if(!uid)return;db=d;
+  let ch=false;
+  for(const p of PARTS){const sn=await db.doc('data/users/'+uid+'/'+p).get();if(!sn.exists)continue;const v=JSON.parse(sn.data().json||'{}');
+    if(p==='misc'){for(const k in v.act||{})if((v.act[k]||0)>(S.act[k]||0)){S.act[k]=v.act[k];ch=true}
+      for(const k in v.blk||{})if(v.blk[k]&&!S.blk[k]){S.blk[k]=v.blk[k];ch=true}
+      const seen=new Set(S.ex.map(e=>e.t));for(const e of v.ex||[])if(!seen.has(e.t)){S.ex.push(e);ch=true}}
+    else for(const id in v)if(!S.c[id]||(v[id].t||0)>(S.c[id].t||0)){S.c[id]=v[id];ch=true}}
+  try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+  if(ch)route();schedSync()}catch(e){}}
+
+/* ---------- helpers ---------- */
+const lvChip=l=>`<span class="chip L${l}">Level ${l}</span>`;
+const stChip=s=>`<span class="chip" style="border-color:${STC[s]}">${STN[s]}</span>`;
+function kwRe(card){const k=(card.kw||[]).filter(Boolean).sort((a,b)=>b.length-a.length).map(w=>w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'));return k.length?new RegExp('('+k.join('|')+')','gi'):null}
+let HLU=new Set();function hl(t,re){const e=esc(t);return re?e.replace(re,(m)=>{const k=m.toLowerCase();if(HLU.has(k))return m;HLU.add(k);return '<mark>'+m+'</mark>'}):e}
+function lineHTML(l,re,kind){
+  if(kind!=='patho'&&l.includes('→')){const p=l.split('→').map(s=>s.trim()).filter(Boolean);if(p.length>1)return '<ol class="steps">'+p.map(s=>'<li>'+hl(s,re)+'</li>').join('')+'</ol>'}
+  if(kind==='patho'){const head=/^(➢|⇨|\d+[\-.)]|[A-Z][A-Za-z &/()]{1,40}:$)/.test(l)||/:$/.test(l);const sub=/^[-•▫✓▪]/.test(l);return `<p class="pl ${sub?'b1':''} ${head&&!sub?'ph':''}">${hl(l,re)}</p>`}
+  return '<p>'+hl(l,re)+'</p>'}
+const ansLines=(a,re,k)=>a.map(l=>lineHTML(l,re,k)).join('');
+const plain=c=>(c.a||[]).join(' ');
+function srcLine(c){const t=(c.tags||[]).filter(x=>x!=='Department'&&x!=='Highlighted'&&!/^\(A/.test(x));
+  return `<span class="chip">${esc(SRC[c.src])}</span><span class="chip">${esc(c.part)}${c.sec&&c.sec!==c.part?' · '+esc(c.sec):''}</span>${lvChip(c.lvl)}${t.length?`<span class="chip">Exams: ${esc(t.join(', '))}</span>`:''}${(c.tags||[]).filter(x=>/^\(A/.test(x)).map(x=>`<span class="chip">${esc(x)}</span>`).join('')}${(c.tags||[]).includes('Highlighted')?'<span class="chip">Highlighted</span>':''}`}
+const why=c=>`<p class="mu" style="font-size:14px;margin:6px 0 0">Why Level ${c.lvl}: ${esc(c.why.join('; '))}${c.est?' · <b>priority is an estimate</b>':''}</p>`;
+function answerBlock(c){
+  const re=kwRe(c);let h='';HLU=new Set();
+  if(c.kind==='patho'){
+    h+=`<div class="kw">${(c.kw||[]).map(k=>`<span>${esc(k)}</span>`).join('')}</div>`;
+    h+=`<div class="orig"><img loading="lazy" src="${esc(c.img)}" data-big="${esc(c.img)}" alt="Dr El Nemr's original model answer for this question"></div><p class="mu" style="font-size:13px;margin:0 0 8px">Original from Dr El Nemr's file, page ${esc((c.pg||[]).join(', '))} — tap to enlarge.</p>`;
+    h+=`<details><summary class="btn sm">Text version with key words marked</summary><div style="margin-top:8px">${ansLines(c.a,re,'patho')}</div></details>`;
+  }else{
+    h+=ansLines(c.a,re,c.kind);
+    if(c.kw?.length)h+=`<div class="kw">${c.kw.map(k=>`<span>${esc(k)}</span>`).join('')}</div>`;
+  }
+  for(const a of c.also||[])h+=`<div class="alt"><h4>Dr Moussa's answer to the same question${a.hl?' · highlighted in his file':''}</h4><p class="mu" style="margin:0 0 6px">“${esc(a.q)}”</p>${ansLines(a.a,re,'ew')}</div>`;
+  if(c.rel?.length)h+=`<p class="mu" style="font-size:14px">Related question in the bank: ${c.rel.map(r=>esc(BY[r]?.q||r)).join(' · ')}</p>`;
+  return h}
+const hintFor=c=>c.kind==='ew'?'Before revealing: say the reason as a chain — cause → step → result.':c.kind==='moa'?'Before revealing: recall the target, then each step of the mechanism in order.':c.kind==='uses'?'Before revealing: list every use you remember, then check.':'Recall exercise: write the headings and points you remember, then reveal and tick the key words you got.';
+
+/* ---------- selections ---------- */
+const order=(a,b)=>a.lvl-b.lvl||b.score-a.score||a._i-b._i;
+const learned=()=>C.filter(c=>cs(c.id).s!=='new');
+const dueList=(lv)=>C.filter(c=>{const s=cs(c.id);return s.s!=='new'&&s.d<=Date.now()&&(!lv||c.lvl<=lv)}).sort((a,b)=>a.lvl-b.lvl||cs(a.id).d-cs(b.id).d);
+const weakList=()=>C.filter(c=>{const s=cs(c.id);return s.s==='revise'||(s.l||0)>=2||s.w}).sort(order);
+function matches(c,f){if(!f)return true;if(f.lvl&&c.lvl!==f.lvl)return false;if(f.subj&&c.subj!==f.subj)return false;if(f.part&&c.part!==f.part)return false;if(f.src&&!f.src.includes(c.src))return false;if(f.a4&&!(c.tags||[]).includes('(A++++)'))return false;return true}
+
+/* ---------- plan ---------- */
+const BLOCKS=[
+ {id:'s0',day:'2026-12-19',t:'Warm-up: Level 1 pathology, top grade (A++++)',f:{subj:'Patho',lvl:1,a4:true},min:45},
+ {id:'d1a',day:'2026-12-20',t:'Learn Level 1 pharmacology — Endocrine',f:{subj:'Pharma',lvl:1,part:'Endocrine'},min:120},
+ {id:'d1b',day:'2026-12-20',t:'Learn Level 1 pathology (A++++ and A+++)',f:{subj:'Patho',lvl:1},min:210},
+ {id:'d1c',day:'2026-12-20',t:'Learn Level 1 pharmacology — CNS',f:{subj:'Pharma',lvl:1,part:'CNS'},min:120},
+ {id:'d1d',day:'2026-12-20',t:'Repeat all due Level 1 cards, then a 20-question Level 1 practice exam',rep:1,min:60},
+ {id:'d2a',day:'2026-12-21',t:'Learn Level 1 pharmacology — Chemotherapy',f:{subj:'Pharma',lvl:1,part:'Chemotherapy'},min:120},
+ {id:'d2b',day:'2026-12-21',t:'Repeat Level 1 again: everything due plus weak questions',rep:1,min:90},
+ {id:'d2c',day:'2026-12-21',t:'Learn Level 2 (Dr Yasser department questions + El Nemr (A))',f:{lvl:2},min:180},
+ {id:'d2d',day:'2026-12-21',t:'Skim Level 3 (Dr Moussa, not highlighted) in quick-revision mode',f:{lvl:3},skim:1,min:120},
+ {id:'d2e',day:'2026-12-21',t:'Final mixed revision: one practice exam per type, then the weak list',rep:1,min:90},
+ {id:'d3a',day:'2026-12-22',t:'Exam morning: quick revision of Level 1 key points only — no new material',rep:1,min:45}];
+const DAYN={'2026-12-19':'Saturday 19 Dec (tonight)','2026-12-20':'Sunday 20 Dec','2026-12-21':'Monday 21 Dec','2026-12-22':'Tuesday 22 Dec — exam'};
+function blkProg(b){if(!b.f)return null;const all=C.filter(c=>matches(c,b.f));const d=all.filter(c=>cs(c.id).s!=='new').length;return{n:all.length,d}}
+function blkDone(b){if(S.blk[b.id])return true;const p=blkProg(b);return p?p.d>=p.n:false}
+function nextBlock(){const t=today();const open=BLOCKS.filter(b=>!blkDone(b));return open.find(b=>b.day<=t)||open[0]||null}
+
+/* ---------- nav / routing ---------- */
+const ROUTES=[['home','Dashboard'],['learn','Learn'],['revise','Revise'],['exam','Practice exam'],['plan','Plan'],['browse','All questions'],['sources','Sources']];
+function nav(cur){const due=dueList().length;$('#nav').innerHTML=ROUTES.map(([k,t])=>`<a href="#${k}" class="${cur===k?'on':''}">${t}${k==='revise'&&due?` <span class="ct">${due}</span>`:''}</a>`).join('')}
+function route(){const h=(location.hash||'#home').slice(1);if(h==='study'&&!SES){location.hash='home';return}if(h==='exam-run'&&!EX){location.hash='exam';return}
+  const v={home:vHome,learn:vLearn,revise:vRevise,exam:vExam,'exam-run':vExamRun,plan:vPlan,browse:vBrowse,sources:vSources,study:vStudy}[h]||vHome;
+  nav(h==='study'?'':h==='exam-run'?'exam':h);v();window.scrollTo(0,0)}
+addEventListener('hashchange',route);
+const app=()=>$('#app');
+
+/* ---------- dashboard ---------- */
+function totals(list=C){const o={new:0,learning:0,revise:0,almost:0,mastered:0};for(const c of list)o[cs(c.id).s]++;return o}
+function stackBar(o,n){return `<div class="bar">${['mastered','almost','learning','revise'].map(k=>`<i style="width:${o[k]/n*100}%;background:${STC[k]}"></i>`).join('')}</div>`}
+function streak(){let n=0,d=new Date();if(!S.act[today(d)])d.setDate(d.getDate()-1);while(S.act[today(d)]){n++;d.setDate(d.getDate()-1)}return n}
+function countdown(){const ms=EXAM-Date.now();if(ms<=0)return{d:0,h:0,txt:'Exam day'};const d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5);return{d,h,txt:`${d} day${d===1?'':'s'} ${h} h`}}
+function vHome(){
+  const t=totals(),n=C.length,seen=n-t.new,cd=countdown(),nb=nextBlock(),due=dueList().length,wk=weakList().length;
+  const days=[];for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);days.push([d,S.act[today(d)]||0])}const mx=Math.max(10,...days.map(x=>x[1]));
+  const srcN=s=>C.filter(c=>c.src===s).length, srcQ=s=>s==='MO'?C.reduce((a,c)=>a+(c.src==='MO'?1:0)+(c.also||[]).length,0):srcN(s);
+  app().innerHTML=`
+  <div class="hero">
+   <div class="card">
+    <p class="mu" style="margin:0 0 6px">Recommended next session</p>
+    ${nb?`<h2 style="font-size:26px">${esc(nb.t)}</h2><p class="mu">${esc(DAYN[nb.day])} · about ${Math.round(nb.min/60*10)/10} h${blkProg(nb)?` · ${blkProg(nb).d} of ${blkProg(nb).n} learned`:''}</p><div class="row"><button class="btn pri" id="go">Start this session</button>${due?`<button class="btn" id="gor">Review ${due} due</button>`:''}</div>`:`<h2>Every block of the plan is done</h2><p class="mu">Keep reviewing due cards and the weak list.</p><button class="btn pri" id="gor">Review due cards</button>`}
+   </div>
+   <div class="count"><div class="big">${cd.txt}</div><p style="margin:6px 0 0;font-weight:600">until the PAT-310 written exam, Tuesday 22 December</p><p style="margin:6px 0 0">${streak()} day study streak · ${S.act[today()]||0} cards today</p></div>
+  </div>
+  <div class="stats" style="margin-top:14px">
+   <div class="st"><b>${n}</b><span>questions to study (${n+C.reduce((a,c)=>a+(c.also||[]).length,0)} from the 4 files; ${C.reduce((a,c)=>a+(c.also||[]).length,0)} repeats merged)</span></div>
+   <div class="st"><b>${seen}</b><span>completed (learned at least once) · ${Math.round(seen/n*100)}%</span></div>
+   <div class="st"><b>${t.mastered}</b><span>mastered · ${Math.round(t.mastered/n*100)}%</span></div>
+   <div class="st"><b>${t.new}</b><span>remaining to learn</span></div>
+  </div>
+  <div class="card" style="margin-top:14px">
+   <h3>Progress by priority</h3>
+   ${[1,2,3].map(l=>{const L=C.filter(c=>c.lvl===l),o=totals(L);return `<div class="lvrow">${lvChip(l)}${stackBar(o,L.length)}<span class="mu" style="font-size:14px">${L.length-o.new}/${L.length}</span></div>`}).join('')}
+   <div class="legend">${['mastered','almost','learning','revise'].map(k=>`<span><i style="background:${STC[k]}"></i>${STN[k]} ${t[k]}</span>`).join('')}<span><i style="background:var(--ln)"></i>New ${t.new}</span></div>
+   <p class="mu" style="font-size:14px;margin:10px 0 0">${due} due now · ${wk} on the weak list · ${S.ex.length} practice exams taken</p>
+  </div>
+  <div class="card" style="margin-top:14px"><h3>Daily activity</h3><div class="days" style="margin-top:10px">${days.map(([d,v])=>`<div><span>${v||''}</span><i style="height:${v/mx*70}%"></i>${'SMTWTFS'[d.getDay()]}</div>`).join('')}</div></div>
+  <h3 style="margin:22px 0 10px">The four source files</h3>
+  <div class="srcs">
+   <div class="src"><b>Dr Yasser Abdallah — Mechanism of Action & Uses</b><p class="mu" style="margin:4px 0 0">${srcN('Y-MOA')} questions · Endocrine, CNS, Chemotherapy · tagged with past exam years or “Department”</p></div>
+   <div class="src"><b>Dr Yasser Abdallah — Explain Why</b><p class="mu" style="margin:4px 0 0">${srcN('Y-EW')} questions · tagged with past exam years or “Department”</p></div>
+   <div class="src"><b>Dr Moussa — Explain questions 310 revision</b><p class="mu" style="margin:4px 0 0">${srcQ('MO')} questions · ${C.filter(c=>c.src==='MO').length} on their own, the rest merged under the matching Dr Yasser question · yellow highlights = emphasis</p></div>
+   <div class="src" style="border-color:var(--l1)"><b>Dr El Nemr — Written Pathology 198</b><p class="mu" style="margin:4px 0 0">${srcN('NE')} questions · 10 systems · graded (A), (A+++), (A++++)</p></div>
+  </div>`;
+  $('#go')?.addEventListener('click',()=>startBlock(nb));$('#gor')?.addEventListener('click',()=>startReview('due'));
+}
+
+/* ---------- sessions ---------- */
+function startSession(items,title,opts={}){if(!items.length){toast('Nothing to study here right now.');return}SES={items,i:0,title,phase:'q',opts,done:0,retry:{}};const was=location.hash;location.hash='study';if(was==='#study')route()}
+function learnItems(f,max=20){const tier=c=>c.score>=3?0:1;const nw=C.filter(c=>cs(c.id).s==='new'&&matches(c,f)).sort((a,b)=>tier(a)-tier(b)||a._i-b._i).slice(0,max);const due=dueList(1).filter(c=>!nw.includes(c));const out=[];let di=0;
+  nw.forEach((c,k)=>{out.push({id:c.id,f:'learn'});if((k+1)%8===0)for(let j=0;j<4&&di<due.length;j++)out.push({id:due[di++].id,f:fmtFor(due[di-1])})});return out}
+function fmtFor(c){const s=cs(c.id);const o=c.kind==='patho'?['write','flash','cloze','mcq']:['flash','mcq','cloze','write'];let f=o[(s.r||0)%o.length];if(f==='cloze'&&!clozeKeys(c).length)f='flash';if(f==='mcq'&&mcqOpts(c).length<3)f='flash';return f}
+function startBlock(b){if(!b)return;if(b.f&&!b.skim)return startSession(learnItems(b.f),b.t,{f:b.f,blk:b.id});if(b.skim)return startSession(C.filter(c=>matches(c,b.f)).sort((a,b)=>a._i-b._i).filter(c=>cs(c.id).s==='new').slice(0,40).map(c=>({id:c.id,f:'quick'})),b.t,{f:b.f,skim:1});
+  if(b.id==='d3a')return startReview('quick1');return startReview('due1')}
+function startReview(kind){let L,t;const now=Date.now();
+  if(kind==='due'){L=dueList().slice(0,30).map(c=>({id:c.id,f:fmtFor(c)}));t='Due reviews'}
+  else if(kind==='due1'){L=dueList(1).concat(weakList().filter(c=>c.lvl===1&&cs(c.id).d>now)).slice(0,40).map(c=>({id:c.id,f:fmtFor(c)}));t='Repeat Level 1'}
+  else if(kind==='weak'){L=weakList().slice(0,30).map(c=>({id:c.id,f:fmtFor(c)}));t='Weak questions'}
+  else if(kind==='quick1'){L=C.filter(c=>c.lvl===1).sort((a,b)=>b.score-a.score||a._i-b._i).slice(0,60).map(c=>({id:c.id,f:'quick'}));t='Quick revision — Level 1 key points'}
+  else if(kind==='quick'){L=learned().sort((a,b)=>cs(a.id).t-cs(b.id).t).slice(0,50).map(c=>({id:c.id,f:'quick'}));t='Quick revision'}
+  else if(kind==='hy'){L=C.filter(c=>c.lvl===1).sort((a,b)=>b.score-a.score).slice(0,40).map(c=>({id:c.id,f:'flash'}));t='High-yield memorization cards'}
+  else if(kind==='random'){const p=learned();L=shuffle(p.length>=10?p:C.filter(c=>c.lvl<=2)).slice(0,20).map(c=>({id:c.id,f:['flash','mcq','cloze','write'][Math.floor(Math.random()*4)]})).map(x=>{const c=BY[x.id];if(x.f==='cloze'&&!clozeKeys(c).length)x.f='flash';if(x.f==='mcq'&&mcqOpts(c).length<3)x.f='flash';return x});t='Random mixed test'}
+  else if(kind==='cum'){L=learned().sort((a,b)=>cs(a.id).t-cs(b.id).t).slice(0,40).map(c=>({id:c.id,f:fmtFor(c)}));t='Cumulative revision (oldest first)'}
+  startSession(L||[],t)}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function clozeKeys(c){const txt=plain(c).toLowerCase();return (c.kw||[]).filter(k=>k.length>=4&&txt.includes(k.toLowerCase())).slice(0,3)}
+function mcqOpts(c){if(c.kind==='patho')return [];const pool=C.filter(x=>x.id!==c.id&&x.subj===c.subj&&x.kind===c.kind&&x.a[0]&&x.a[0]!==c.a[0]);let same=pool.filter(x=>x.sec===c.sec);if(same.length<3)same=same.concat(pool.filter(x=>x.part===c.part&&x.sec!==c.sec));if(same.length<3)same=same.concat(pool);
+  const seed=[...c.id].reduce((a,ch)=>a*31+ch.charCodeAt(0)>>>0,7);const pick=[];const used=new Set();let s=seed;
+  for(let i=0;pick.length<3&&i<200;i++){s=(s*1103515245+12345)>>>0;const x=same[s%Math.min(same.length,12)];if(x&&!used.has(x.id)){used.add(x.id);pick.push(x)}}
+  return pick}
+let tt=null;function toast(m){let e=$('#toast');if(!e){e=document.createElement('div');e.id='toast';e.style.cssText='position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;z-index:30;font-weight:600;max-width:90vw';document.body.appendChild(e)}e.textContent=m;e.style.display='block';clearTimeout(tt);tt=setTimeout(()=>e.style.display='none',2600)}
+
+function vStudy(){
+  const s=SES;if(s.i>=s.items.length)return vDone();
+  const it=s.items[s.i],c=BY[it.id],st=cs(c.id);
+  const head=`<div class="prog"><span>${esc(s.title)}</span><span>${s.i+1} / ${s.items.length}</span></div><div class="bar" style="margin-bottom:14px"><i style="width:${s.i/s.items.length*100}%;background:var(--em)"></i></div>`;
+  const qh=`<div class="qhead">${srcLine(c)}${stChip(st.s)}</div><div class="qtext">${esc(c.q)}</div>`;
+  let body='';const ph=s.phase;
+  const fmtName={learn:'First-time learning',flash:'Flashcard',cloze:'Fill in the blanks',mcq:'Pick the right answer',write:'Written answer',quick:'Quick revision'}[it.f];
+  if(it.f==='quick'){
+    HLU=new Set();body=`<div class="ans" style="border:0;padding:0;margin:0">${c.kind==='patho'?`<div class="kw">${(c.kw||[]).map(k=>`<span>${esc(k)}</span>`).join('')}</div>${ansLines(c.a.slice(0,10),kwRe(c),'patho')}${c.a.length>10?'<p class="mu">…full answer under Reveal</p>':''}`:`<div class="kp">${hl(c.a[0]||'',kwRe(c))}</div>${c.a.slice(1).map(l=>`<p>${hl(l,kwRe(c))}</p>`).join('')}`}</div>
+    <details style="margin-top:8px"><summary class="btn sm">Full model answer</summary><div style="margin-top:8px">${answerBlock(c)}</div></details>
+    <div class="row" style="margin-top:16px"><button class="btn pk" data-q="1">Review again</button><button class="btn pri" data-q="2">I know this</button></div>`;
+  }else if(ph==='q'){
+    if(it.f==='learn'||it.f==='flash')body=`<div class="hint">${hintFor(c)}</div>${c.kind==='patho'&&it.f==='learn'?'<textarea id="rec" placeholder="Your recall (optional) — headings, key words, lists"></textarea>':''}<div class="row" style="margin-top:12px"><button class="btn pri" id="rev">Reveal the answer</button></div>`;
+    else if(it.f==='write')body=`<div class="hint">Write your answer as you would in the exam, then reveal and compare.</div><textarea id="rec" placeholder="Your answer"></textarea><div class="row" style="margin-top:12px"><button class="btn pri" id="rev">Reveal and compare</button></div>`;
+    else if(it.f==='cloze'){const ks=clozeKeys(c);s.cz=ks;let t=c.kind==='patho'?c.a.join(' • '):c.a.join(' ');let html=esc(t);ks.forEach((k,j)=>{const r=new RegExp(k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replace(/&/g,'&amp;'),'i');html=html.replace(r,`<input class="cz" data-j="${j}" aria-label="Blank ${j+1}" autocomplete="off">`)});
+      body=`<div class="hint">Fill in the missing key words from the model answer.</div><div style="line-height:2.1">${html.length>2400?html.slice(0,2400)+'…':html}</div><div class="row" style="margin-top:12px"><button class="btn pri" id="rev">Check</button></div>`}
+    else if(it.f==='mcq'){const ds=mcqOpts(c);const opts=shuffle([c,...ds]);s.mo=opts.map(x=>x.id);
+      body=`<div class="hint">Which statement is the model answer to this question? Choose before revealing.</div>${opts.map((x,j)=>`<button class="opt" data-o="${j}">${esc(x.a[0].length>220?x.a[0].slice(0,220)+'…':x.a[0])}</button>`).join('')}`}
+  }else{
+    let pre='';
+    if(it.f==='mcq'){pre=s.mo.map((id,j)=>{const x=BY[id],ok=id===c.id,me=j===s.pick;return `<div class="opt ${ok?'ok':me?'no':''}">${ok?'✓ ':me?'✗ ':''}${esc(x.a[0].length>220?x.a[0].slice(0,220)+'…':x.a[0])}<small>${ok?'Correct — this is the model answer to the question above.':'Wrong here — this is '+esc(SRC[x.src].split(' · ')[0])+'’s answer to a different question: “'+esc(x.q)+'”'}</small></div>`}).join('')}
+    if(it.f==='cloze')pre=`<p><b>Your blanks:</b> ${s.czr.map((r,j)=>`<span class="chip" style="border-color:${r.ok?'var(--em)':'var(--l1)'}">${r.ok?'✓':'✗'} ${esc(r.v||'—')} → ${esc(s.cz[j])}</span>`).join(' ')}</p>`;
+    if((it.f==='write'||it.f==='learn')&&s.rec){const t=s.rec.toLowerCase();const ks=c.kw||[];const got=ks.filter(k=>hasKw(t,k));pre=`<p><b>Key words in your answer: ${got.length}/${ks.length}</b></p><ul class="chk">${ks.map(k=>`<li class="${got.includes(k)?'y':''}">${got.includes(k)?'✓':'○'} ${esc(k)}</li>`).join('')}</ul><details><summary class="btn sm">Your answer</summary><p style="white-space:pre-wrap">${esc(s.rec)}</p></details>`;s.cov=ks.length?got.length/ks.length:null}
+    const sug=sugRate(it.f,s);
+    body=`${pre}<div class="ans">${answerBlock(c)}${why(c)}</div><p style="margin:16px 0 0;font-weight:700">How well did you know it?</p><div class="rate">${RATE.map((r,g)=>`<button class="r${g} ${sug===g?'sug':''}" data-g="${g}">${r}</button>`).join('')}</div>`;
+  }
+  app().innerHTML=`${head}<div class="card"><p class="mu" style="margin:0 0 8px;font-size:14px">${fmtName}</p>${qh}${body}</div><div class="row" style="margin-top:12px;justify-content:space-between"><button class="btn sm" id="quit">End session</button>${ph==='q'&&it.f!=='quick'?'<button class="btn sm" id="skip">Skip for now</button>':''}</div>`;
+  bindStudy(c,it)}
+function hasKw(t,k){k=k.toLowerCase();if(t.includes(k))return true;const w=k.split(/\s+/);return w.every(x=>t.includes(x.slice(0,Math.max(4,Math.ceil(x.length*.7)))))}
+function sugRate(f,s){if(f==='mcq')return s.pick===s.mo.indexOf(SES.items[SES.i].id)?2:0;if(f==='cloze'){const ok=s.czr.filter(r=>r.ok).length;return ok===s.czr.length?2:ok?1:0}if(s.cov!=null&&s.rec)return s.cov>=.8?3:s.cov>=.5?2:s.cov>0?1:0;return -1}
+function bindStudy(c,it){const s=SES;
+  $('#quit').onclick=()=>{SES=null;location.hash=s.opts.blk?'plan':'home'};
+  $('#skip')?.addEventListener('click',()=>{s.items.push(s.items[s.i]);s.items.splice(s.i,1);s.phase='q';vStudy()});
+  $('#rev')?.addEventListener('click',()=>{s.rec=$('#rec')?.value.trim()||'';s.cov=null;
+    if(it.f==='cloze'){s.czr=[...document.querySelectorAll('.cz')].map(e=>{const v=e.value.trim(),k=s.cz[+e.dataset.j];return{v,ok:!!v&&near(v,k)}})}
+    s.phase='a';vStudy()});
+  document.querySelectorAll('.opt[data-o]').forEach(b=>b.onclick=()=>{s.pick=+b.dataset.o;s.phase='a';vStudy()});
+  document.querySelectorAll('.rate button').forEach(b=>b.onclick=()=>{const g=+b.dataset.g;rate(c.id,g);s.done++;
+    if(g<=1&&(s.retry[c.id]||0)<2){s.retry[c.id]=(s.retry[c.id]||0)+1;s.items.splice(Math.min(s.items.length,s.i+4),0,{id:c.id,f:'flash'})}
+    s.i++;s.phase='q';s.rec='';s.pick=null;vStudy()});
+  document.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{const g=+b.dataset.q;rate(c.id,g);s.done++;s.i++;vStudy()});
+  document.querySelectorAll('.orig img').forEach(im=>im.onclick=()=>openLB(im.dataset.big));
+  $('#rec')?.focus({preventScroll:true});
+}
+function near(a,b){a=a.toLowerCase().replace(/[^a-z0-9]/g,'');b=b.toLowerCase().replace(/[^a-z0-9]/g,'');if(!a)return false;if(a===b)return true;if(b.startsWith(a)&&a.length>=Math.min(5,b.length))return true;return lev(a,b)<=Math.max(1,Math.floor(b.length/5))}
+function lev(a,b){const d=Array.from({length:a.length+1},(_,i)=>[i]);for(let j=1;j<=b.length;j++)d[0][j]=j;for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[a.length][b.length]}
+function vDone(){const s=SES;const more=s.opts.f&&!s.opts.skim?C.filter(c=>cs(c.id).s==='new'&&matches(c,s.opts.f)).length:s.opts.skim?C.filter(c=>cs(c.id).s==='new'&&matches(c,s.opts.f)).length:0;
+  app().innerHTML=`<div class="card"><h2>Session finished</h2><p>${s.done} ratings saved. ${dueList().length} cards are due now.</p>${more?`<p class="mu">${more} cards still to learn in this block.</p>`:''}<div class="row">${more?'<button class="btn pri" id="cont">Continue this block</button>':''}<button class="btn" id="rv">Review due cards</button><a class="btn" href="#home">Dashboard</a></div></div>`;
+  $('#cont')?.addEventListener('click',()=>{const b=BLOCKS.find(x=>x.id===s.opts.blk)||{f:s.opts.f,t:s.title,skim:s.opts.skim};startBlock(b.skim?b:Object.assign({},b,{f:s.opts.f}))});
+  $('#rv').onclick=()=>startReview('due');SES=null}
+
+/* ---------- learn page ---------- */
+function vLearn(){
+  const parts=[['Pharma','Endocrine'],['Pharma','CNS'],['Pharma','Chemotherapy'],['Patho',null]];
+  const rows=[1,2,3].map(l=>`<div class="card" style="margin-bottom:12px"><div class="row" style="justify-content:space-between">${lvChip(l)}<span class="mu" style="font-size:14px">${C.filter(c=>c.lvl===l&&cs(c.id).s!=='new').length}/${C.filter(c=>c.lvl===l).length} learned</span></div>
+   <div class="tiles" style="margin-top:10px">${parts.map(([sj,p])=>{const f={lvl:l,subj:sj};if(p)f.part=p;const all=C.filter(c=>matches(c,f));if(!all.length)return'';const nw=all.filter(c=>cs(c.id).s==='new').length;
+     return `<button class="tile" data-f='${esc(JSON.stringify(f))}'><b>${sj==='Patho'?'Pathology':'Pharma · '+p}</b><span>${all.length} questions · ${nw} new</span><div class="bar" style="margin-top:8px"><i style="width:${(all.length-nw)/all.length*100}%;background:var(--em)"></i></div></button>`}).join('')}</div></div>`).join('');
+  app().innerHTML=`<h2>First-time learning</h2><p class="mu">Each question: think or write first, reveal the lecturer's answer, then rate yourself. Sessions take 20 new questions and slip in due Level 1 repeats every 8 cards. Level 1 first.</p>${rows}`;
+  document.querySelectorAll('.tile[data-f]').forEach(b=>b.onclick=()=>{const f=JSON.parse(b.dataset.f);startSession(learnItems(f),`Learn · Level ${f.lvl} · ${f.subj==='Patho'?'Pathology':f.part}`,{f})})}
+
+/* ---------- revise hub ---------- */
+function vRevise(){const due=dueList().length,wk=weakList().length,ln=learned().length;
+  const T=[['due','Due reviews',`${due} due now — spaced repetition in mixed formats`],['weak','Weak questions',`${wk} rated low, forgotten twice, or missed in an exam`],['hy','High-yield cards','Top 40 Level 1 cards as flashcards'],['quick','Quick revision',`Key points of the ${Math.min(50,ln)} least recently seen cards`],['random','Random mixed test','20 random cards, random formats'],['cum','Cumulative revision',`Everything learned so far, oldest first (${ln})`],['quick1','Level 1 key points','Exam-morning run through Level 1']];
+  app().innerHTML=`<h2>Revise</h2><div class="tiles">${T.map(([k,t,d])=>`<button class="tile" data-r="${k}"><b>${t}</b><span>${d}</span></button>`).join('')}</div>
+  <div class="card" style="margin-top:16px"><h3>Weak list</h3>${wk?`<div class="list">${weakList().slice(0,40).map(c=>`<div class="it"><div class="qhead">${lvChip(c.lvl)}<span class="chip">${esc(SRC[c.src])}</span>${stChip(cs(c.id).s)}</div>${esc(c.q)}</div>`).join('')}</div>`:'<p class="mu">Nothing yet. Cards rated “didn’t understand” or “couldn’t memorize”, and exam questions you miss, land here.</p>'}</div>`;
+  document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>startReview(b.dataset.r))}
+
+/* ---------- practice exams ---------- */
+const ETYPES={ew:{t:'Explain Why',p:c=>c.kind==='ew'},moa:{t:'MOA / Uses',p:c=>c.kind==='moa'||c.kind==='uses'},patho:{t:'Pathology written',p:c=>c.kind==='patho'},mixed:{t:'Mixed written',p:()=>true},mcq:{t:'MCQ (pick the model answer)',p:c=>c.kind!=='patho'}};
+function vExam(){
+  app().innerHTML=`<h2>Practice exam</h2><p class="mu">Answers stay hidden until you submit. Written answers are scored by the lecturer's key words, then you can correct each mark.</p>
+  <div class="card"><div class="filters" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+   <label>Type<br><select id="et">${Object.entries(ETYPES).map(([k,v])=>`<option value="${k}">${v.t}</option>`).join('')}</select></label>
+   <label>Priority<br><select id="ep"><option value="1">Level 1 only</option><option value="2">Levels 1–2</option><option value="3">All levels</option></select></label>
+   <label>Questions<br><select id="en"><option>10</option><option selected>20</option><option>30</option></select></label></div>
+   <label class="row" style="margin:6px 0 12px"><input type="checkbox" id="es" style="width:20px;height:20px;accent-color:var(--em)"> Only questions I have already learned</label>
+   <button class="btn pri" id="eg">Start exam</button></div>
+  <div class="card" style="margin-top:14px"><h3>Past results</h3>${S.ex.length?`<table class="res"><tr><th>When</th><th>Type</th><th>Score</th></tr>${S.ex.slice().reverse().slice(0,15).map(e=>`<tr><td>${new Date(e.t).toLocaleString([], {weekday:'short',hour:'2-digit',minute:'2-digit'})}</td><td>${esc(ETYPES[e.type]?.t||e.type)} · L≤${e.lv}</td><td>${e.sc}%</td></tr>`).join('')}</table>`:'<p class="mu">No exams yet.</p>'}</div>`;
+  $('#eg').onclick=()=>{const type=$('#et').value,lv=+$('#ep').value,n=+$('#en').value,only=$('#es').checked;
+    let pool=C.filter(c=>c.lvl<=lv&&ETYPES[type].p(c)&&(!only||cs(c.id).s!=='new'));
+    if(type==='mcq')pool=pool.filter(c=>mcqOpts(c).length>=3);
+    if(!pool.length){toast('No questions match — learn some first or widen the filter.');return}
+    const qs=shuffle(pool).slice(0,n);EX={type,lv,qs:qs.map(c=>({id:c.id,ans:'',pick:null,opts:type==='mcq'?shuffle([c.id,...mcqOpts(c).map(x=>x.id)]):null})),i:0,sub:false};location.hash='exam-run'}}
+function vExamRun(){const e=EX;
+  if(e.sub)return vExamRes();
+  const q=e.qs[e.i],c=BY[q.id];
+  app().innerHTML=`<div class="prog"><span>${esc(ETYPES[e.type].t)} exam</span><span>Question ${e.i+1} of ${e.qs.length} · ${e.qs.filter(x=>x.ans||x.pick!=null).length} answered</span></div>
+  <div class="card"><div class="qhead"><span class="chip">${esc(c.subj==='Patho'?'Pathology':'Pharmacology')}</span><span class="chip">${esc(c.part)}</span></div><div class="qtext">${esc(c.q)}</div>
+  ${e.type==='mcq'?q.opts.map((id,j)=>`<button class="opt ${q.pick===j?'ok':''}" data-o="${j}">${esc(BY[id].a[0].slice(0,220))}</button>`).join(''):`<textarea id="ea" placeholder="Write your answer">${esc(q.ans)}</textarea>`}
+  </div><div class="row" style="margin-top:12px;justify-content:space-between"><div class="row"><button class="btn" id="pv" ${e.i?'':'disabled'}>Previous</button><button class="btn" id="nx" ${e.i<e.qs.length-1?'':'disabled'}>Next</button></div><button class="btn pri" id="sb">Submit exam</button></div>
+  <div class="row" style="margin-top:12px">${e.qs.map((x,j)=>`<button class="btn sm" data-j="${j}" style="${j===e.i?'border-color:var(--em);border-width:2px':''}${x.ans||x.pick!=null?';background:var(--p2)':''}">${j+1}</button>`).join('')}</div>`;
+  const keep=()=>{const t=$('#ea');if(t)q.ans=t.value};
+  $('#ea')?.addEventListener('input',keep);
+  document.querySelectorAll('.opt[data-o]').forEach(b=>b.onclick=()=>{q.pick=+b.dataset.o;vExamRun()});
+  $('#pv').onclick=()=>{keep();e.i--;vExamRun()};$('#nx').onclick=()=>{keep();e.i++;vExamRun()};
+  document.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>{keep();e.i=+b.dataset.j;vExamRun()});
+  $('#sb').onclick=()=>{keep();const left=e.qs.filter(x=>!x.ans&&x.pick==null).length;if(left&&!e.warn){e.warn=1;toast(left+' unanswered — press Submit again to finish anyway.');return}
+    e.sub=true;for(const x of e.qs){const c=BY[x.id];if(e.type==='mcq'){x.sc=x.opts[x.pick]===x.id?1:0}else{const ks=c.kw||[];const t=x.ans.toLowerCase();x.got=ks.filter(k=>hasKw(t,k));x.sc=ks.length?x.got.length/ks.length:0}x.m=x.sc>=.75?'c':x.sc>=.4?'p':'w'}
+    finishExam();vExamRes()}}
+function examScore(e){return Math.round(e.qs.reduce((a,x)=>a+(x.m==='c'?1:x.m==='p'?.5:0),0)/e.qs.length*100)}
+function finishExam(){const e=EX;e.t=Date.now();for(const x of e.qs){const s=cs(x.id);if(x.m==='w'){S.c[x.id]=Object.assign({},s,{w:1,s:s.s==='new'?'revise':s.s==='mastered'?'almost':s.s,d:Date.now(),t:Date.now(),k:Math.min(s.k||0,2)})}else if(x.m==='c'&&s.w){S.c[x.id]=Object.assign({},s,{w:0})}}
+  const r={t:e.t,type:e.type,lv:e.lv,n:e.qs.length,sc:examScore(e)};const i=S.ex.findIndex(x=>x.t===e.t);if(i>=0)S.ex[i]=r;else S.ex.push(r);const d=today();S.act[d]=(S.act[d]||0)+1;save()}
+function vExamRes(){const e=EX;const sc=examScore(e);
+  const by={};for(const x of e.qs){const c=BY[x.id];const k=c.subj==='Patho'?c.part:c.part+' · '+(c.sec||'');(by[k]=by[k]||[]).push(x.m==='c'?1:x.m==='p'?.5:0)}
+  const weak=Object.entries(by).map(([k,v])=>[k,v.reduce((a,b)=>a+b,0)/v.length,v.length]).sort((a,b)=>a[1]-b[1]);
+  app().innerHTML=`<div class="card"><h2>Score ${sc}%</h2><p>${e.qs.filter(x=>x.m==='c').length} correct · ${e.qs.filter(x=>x.m==='p').length} partly · ${e.qs.filter(x=>x.m==='w').length} incorrect</p>
+   <h3 style="margin-top:12px">Weak areas</h3>${weak.filter(w=>w[1]<.75).slice(0,6).map(([k,v,n])=>`<div class="lvrow" style="grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) 50px"><span>${esc(k)}</span><div class="bar"><i style="width:${v*100}%;background:${v<.4?'var(--l1)':'var(--l2)'}"></i></div><span class="mu">${Math.round(v*100)}%</span></div>`).join('')||'<p class="mu">No weak area in this exam.</p>'}
+   <p class="mu" style="font-size:14px">Questions marked incorrect move to your weak list and come up for revision now.</p>
+   <div class="row"><button class="btn pri" id="wr">Revise the questions I missed</button><a class="btn" href="#exam">New exam</a></div></div>
+  ${e.qs.map((x,j)=>{const c=BY[x.id];return `<div class="card" style="margin-top:12px"><div class="qhead"><b>Q${j+1}</b>${srcLine(c)}</div><div class="qtext" style="font-size:19px">${esc(c.q)}</div>
+   ${e.type==='mcq'?`<p>Your choice: ${x.pick==null?'none':esc(BY[x.opts[x.pick]].a[0].slice(0,200))}</p>${x.sc?'':'<p class="mu">Your choice was the answer to: “'+esc(x.pick==null?'—':BY[x.opts[x.pick]].q)+'”</p>'}`:`<details ${x.ans?'':'open'}><summary class="btn sm">Your answer</summary><p style="white-space:pre-wrap">${esc(x.ans||'(blank)')}</p></details><ul class="chk">${(c.kw||[]).map(k=>`<li class="${(x.got||[]).includes(k)?'y':''}">${(x.got||[]).includes(k)?'✓':'○'} ${esc(k)}</li>`).join('')}</ul>`}
+   <div class="row" style="margin:8px 0"><span class="mu">Mark:</span>${[['c','Correct'],['p','Partly'],['w','Incorrect']].map(([m,t])=>`<button class="btn sm" data-m="${m}" data-x="${j}" style="${x.m===m?'border-color:var(--em);border-width:2px;background:var(--p2)':''}">${t}</button>`).join('')}</div>
+   <details><summary class="btn sm">Model answer and explanation</summary><div class="ans">${answerBlock(c)}</div></details></div>`}).join('')}`;
+  document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{e.qs[+b.dataset.x].m=b.dataset.m;finishExam();const y=scrollY;vExamRes();scrollTo(0,y)});
+  document.querySelectorAll('.orig img').forEach(im=>im.onclick=()=>openLB(im.dataset.big));
+  $('#wr').onclick=()=>{const L=e.qs.filter(x=>x.m!=='c').map(x=>({id:x.id,f:'flash'}));if(!L.length){toast('Nothing missed.');return}startSession(L,'Revise missed exam questions')}}
+
+/* ---------- plan ---------- */
+function vPlan(){const nb=nextBlock(),days=[...new Set(BLOCKS.map(b=>b.day))];
+  const tot=d=>BLOCKS.filter(b=>b.day===d).reduce((a,b)=>a+b.min,0);
+  app().innerHTML=`<div class="plan"><h2>Study plan to Tuesday</h2><p class="mu">Level 1 first and repeated twice, then Level 2, then a skim of Level 3, then mixed exams. Learn blocks tick themselves when every card is learned; tick the others yourself. Times are estimates.</p>
+  ${days.map(d=>`<div class="day"><h3>${esc(DAYN[d])} <span class="mu" style="font-size:14px;font-weight:500">· about ${Math.round(tot(d)/6)/10} h</span></h3>${BLOCKS.filter(b=>b.day===d).map(b=>{const p=blkProg(b),dn=blkDone(b);
+   return `<div class="blk ${dn?'done':''} ${nb&&nb.id===b.id?'now':''}"><input type="checkbox" data-b="${b.id}" ${dn?'checked':''} ${p&&p.d>=p.n?'disabled':''} aria-label="Mark block done"><div><b>${esc(b.t)}</b><div class="mu" style="font-size:14px">about ${b.min} min${p?` · ${p.d}/${p.n} learned`:''}</div>${p?`<div class="bar" style="margin-top:6px"><i style="width:${p.d/p.n*100}%;background:var(--em)"></i></div>`:''}</div><button class="btn sm ${nb&&nb.id===b.id?'pri':''}" data-s="${b.id}">Start</button></div>`}).join('')}</div>`).join('')}
+  <div class="card"><h3>How each day works</h3><p>New cards come in sessions of 20 with repeats mixed in. Cards you rate low come back within the same session and again 5–10 minutes later; Level 1 cards return about 40% sooner than Level 2 and twice as often as Level 3. Before bed each day, clear the due list.</p></div></div>`;
+  document.querySelectorAll('[data-b]').forEach(i=>i.onchange=()=>{S.blk[i.dataset.b]=i.checked;save();vPlan()});
+  document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>startBlock(BLOCKS.find(x=>x.id===b.dataset.s)))}
+
+/* ---------- browse ---------- */
+let BF={q:'',lvl:'',src:'',st:'',part:''},BN=40;
+function vBrowse(){const parts=[...new Set(C.map(c=>c.part))];
+  app().innerHTML=`<h2>All questions</h2><p class="mu">Every question from the four files, with its source, priority and your status.</p>
+  <input type="search" id="bq" placeholder="Search questions and answers" style="width:100%" value="${esc(BF.q)}">
+  <div class="filters"><select id="bl"><option value="">All levels</option>${[1,2,3].map(l=>`<option value="${l}" ${BF.lvl==l?'selected':''}>Level ${l}</option>`).join('')}</select>
+  <select id="bs"><option value="">All sources</option>${Object.entries(SRC).map(([k,v])=>`<option value="${k}" ${BF.src===k?'selected':''}>${v}</option>`).join('')}</select>
+  <select id="bp"><option value="">All topics</option>${parts.map(p=>`<option ${BF.part===p?'selected':''}>${esc(p)}</option>`).join('')}</select>
+  <select id="bt"><option value="">Any status</option>${Object.entries(STN).map(([k,v])=>`<option value="${k}" ${BF.st===k?'selected':''}>${v}</option>`).join('')}</select></div><div id="bres"></div>`;
+  const upd=()=>{BF={q:$('#bq').value.trim().toLowerCase(),lvl:$('#bl').value,src:$('#bs').value,part:$('#bp').value,st:$('#bt').value};BN=40;list()};
+  ['#bq','#bl','#bs','#bp','#bt'].forEach(s=>$(s).addEventListener(s==='#bq'?'input':'change',upd));list()}
+function bfilter(){return C.filter(c=>(!BF.lvl||c.lvl==BF.lvl)&&(!BF.src||c.src===BF.src||(BF.src==='MO'&&c.also?.length))&&(!BF.part||c.part===BF.part)&&(!BF.st||cs(c.id).s===BF.st)&&(!BF.q||(c.q+' '+plain(c)+' '+(c.also||[]).map(a=>a.q).join(' ')).toLowerCase().includes(BF.q)))}
+function list(){const L=bfilter();
+  $('#bres').innerHTML=`<p class="mu">${L.length} questions</p><div class="list">${L.slice(0,BN).map(c=>`<details class="it"><summary><div class="qhead">${srcLine(c)}${stChip(cs(c.id).s)}</div><b>${esc(c.q)}</b>${c.also?.length?`<div class="mu" style="font-size:14px">+ Dr Moussa: ${c.also.map(a=>esc(a.q)).join(' · ')}</div>`:''}</summary><div class="ans">${answerBlock(c)}${why(c)}<div class="row" style="margin-top:10px"><button class="btn sm pri" data-one="${c.id}">Study this card</button></div></div></details>`).join('')}</div>${L.length>BN?'<button class="btn" id="more" style="margin-top:12px">Show 40 more</button>':''}`;
+  $('#more')?.addEventListener('click',()=>{BN+=40;list()});
+  document.querySelectorAll('[data-one]').forEach(b=>b.onclick=()=>{const c=BY[b.dataset.one];startSession([{id:c.id,f:cs(c.id).s==='new'?'learn':fmtFor(c)}],'Single card')});
+  document.querySelectorAll('.orig img').forEach(im=>im.onclick=()=>openLB(im.dataset.big))}
+addEventListener('claude:export',e=>{if(!document.querySelector('#bres'))return;e.detail.setRows('#bres',bfilter().map(c=>({Question:c.q,Source:SRC[c.src],Topic:c.part+(c.sec&&c.sec!==c.part?' · '+c.sec:''),Level:c.lvl,Status:STN[cs(c.id).s],Answer:plain(c)})))});
+
+/* ---------- sources ---------- */
+function vSources(){const n=s=>C.filter(c=>c.src===s).length,m=C.reduce((a,c)=>a+(c.also||[]).length,0),lv=(s,l)=>C.filter(c=>c.src===s&&c.lvl===l).length;
+  app().innerHTML=`<h2>Sources and how priority was set</h2>
+  <div class="g">
+  <div class="card"><h3>1 · Dr Yasser Abdallah — Pharmacology Mechanism of Action & Uses</h3><p class="mu">Future Doctors 198 channel, “Pharma MOA and Uses By Dr.Yasser [310]”.</p><p>${n('Y-MOA')} questions (Endocrine 21, CNS 51, Chemotherapy 36). Each is tagged with the past exams it came in (193–197) or “Department”. Level 1 = asked in a past exam, or also asked in Dr Moussa's file (${lv('Y-MOA',1)}). Level 2 = department bank only (${lv('Y-MOA',2)}).</p></div>
+  <div class="card"><h3>2 · Dr Yasser Abdallah — Pharmacology Explain Why</h3><p class="mu">“Pharma Explain Why By Dr.Yasser [310]”.</p><p>${n('Y-EW')} questions (Endocrine 75, CNS 61, Chemotherapy 64), tagged the same way. Level 1: ${lv('Y-EW',1)} · Level 2: ${lv('Y-EW',2)}.</p></div>
+  <div class="card"><h3>3 · Dr Moussa — Explain questions 310 revision</h3><p class="mu">“Pharma Explain by Dr.Mousa [310]” — the same file used for the earlier written site (705 KB, 70 pages).</p><p>640 questions. ${m} ask the same thing as a Dr Yasser question; they are shown under that question as “Dr Moussa's answer”, so nothing is lost and nothing is studied twice (matches were checked by hand). Of the ${n('MO')} left: highlighted in yellow → Level 1 (${lv('MO',1)}); not highlighted → Level 3 (${lv('MO',3)}, estimate).</p></div>
+  <div class="card"><h3>4 · Dr El Nemr — Written Pathology 198</h3><p class="mu">“Patho Written By Dr. Elnemr [310] 198”.</p><p>${n('NE')} questions in 10 systems. Graded by the file: (A++++) ${C.filter(c=>c.src==='NE'&&(c.tags||[]).includes('(A++++)')).length}, (A+++) ${C.filter(c=>c.src==='NE'&&(c.tags||[]).includes('(A+++)')&&!(c.tags||[]).includes('(A++++)')).length}, (A) only ${lv('NE',2)}. A+++ and A++++ → Level 1; (A) → Level 2 (estimate: the file does not define the grades). Each answer shows the original page crop, so tables and colours are exactly as in the file.</p></div>
+  <div class="card"><h3>What is not here</h3><p>No questions were written to fill gaps. Key words are picked automatically from the lecturer's own answer. The “pick the right answer” format uses other questions' real answers as wrong options. In Dr El Nemr's Skin section the (A) list starts at number 2 — there is no number 1 in the file.</p></div>
+  <div class="card"><h3>Your progress</h3><p>Saved in this browser after every rating${db?' and synced to your account':''}. Refreshing or closing the page keeps it.</p><button class="btn" id="rs">Reset all progress</button></div></div>`;
+  $('#rs').onclick=()=>{const b=$('#rs');if(!b.dataset.c){b.dataset.c=1;b.textContent='Press again to erase all progress';return}S=blank();save();route()}}
+
+/* ---------- lightbox ---------- */
+function openLB(src){const l=$('#lb'),i=$('#lbi');i.src=src;i.style.width='min(96vw,1300px)';l.classList.add('on')}
+$('#lbx').onclick=()=>$('#lb').classList.remove('on');
+$('#lbz').onclick=()=>{const i=$('#lbi');i.style.width=i.style.width.startsWith('min')?'1600px':'min(96vw,1300px)'};
+addEventListener('keydown',e=>{if(e.key==='Escape')$('#lb').classList.remove('on')});
+
+/* ---------- theme ---------- */
+function curTheme(){return document.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}
+function applyTheme(){if(S.theme)document.documentElement.dataset.theme=S.theme;$('#thm').textContent=curTheme()==='dark'?'Light':'Dark'}
+$('#thm').onclick=()=>{const cur=document.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');S.theme=cur==='dark'?'light':'dark';document.documentElement.dataset.theme=S.theme;applyTheme();save()};
+
+/* ---------- boot ---------- */
+load();applyTheme();
+fetch('data.json?v=1',{cache:'no-cache'}).then(r=>r.json()).then(d=>{C=d;C.forEach((c,i)=>{c._i=i;BY[c.id]=c});route();initSync()}).catch(()=>{$('#ld').textContent='Could not load the question bank. Refresh to try again.'});
+}
+</script>
+</body>
+</html>
