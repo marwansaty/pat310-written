@@ -324,6 +324,7 @@ let tt=null;function toast(m){let e=$('#toast');if(!e){e=document.createElement(
 function vStudy(){
   const s=SES;if(s.i>=s.items.length)return vDone();
   const it=s.items[s.i],c=BY[it.id],st=cs(c.id);
+  if(it.f==='learn'&&s.phase==='q'){s.phase='a';s.rec='';s.cov=null}
   const head=`<div class="prog"><span>${esc(s.title)}</span><span>${s.i+1} / ${s.items.length}</span></div><div class="bar" style="margin-bottom:14px"><i style="width:${s.i/s.items.length*100}%;background:var(--em)"></i></div>`;
   const qh=`<div class="qhead">${srcLine(c)}${stChip(st.s)}</div><div class="qtext">${esc(c.q)}</div>`;
   let body='';const ph=s.phase;
@@ -345,7 +346,7 @@ function vStudy(){
     if(it.f==='cloze')pre=`<p><b>Your blanks:</b> ${s.czr.map((r,j)=>`<span class="chip" style="border-color:${r.ok?'var(--em)':'var(--l1)'}">${r.ok?'✓':'✗'} ${esc(r.v||'—')} → ${esc(s.cz[j])}</span>`).join(' ')}</p>`;
     if((it.f==='write'||it.f==='learn')&&s.rec){const t=s.rec.toLowerCase();const ks=c.kw||[];const got=ks.filter(k=>hasKw(t,k));pre=`<p><b>Key words in your answer: ${got.length}/${ks.length}</b></p><ul class="chk">${ks.map(k=>`<li class="${got.includes(k)?'y':''}">${got.includes(k)?'✓':'○'} ${esc(k)}</li>`).join('')}</ul><details><summary class="btn sm">Your answer</summary><p style="white-space:pre-wrap">${esc(s.rec)}</p></details>`;s.cov=ks.length?got.length/ks.length:null}
     const sug=sugRate(it.f,s);
-    body=`${pre}<div class="ans">${answerBlock(c)}${why(c)}</div><p style="margin:16px 0 0;font-weight:700">How well did you know it?</p><div class="rate">${RATE.map((r,g)=>`<button class="r${g} ${sug===g?'sug':''}" data-g="${g}">${r}</button>`).join('')}</div>`;
+    body=`${it.f==='learn'?'<div class="hint">Study the answer below. Then look away, say it back in your own words, and rate yourself. You will be tested on it in later sessions.</div>':''}${pre}<div class="ans">${answerBlock(c)}${why(c)}</div><p style="margin:16px 0 0;font-weight:700">How well did you know it?</p><div class="rate">${RATE.map((r,g)=>`<button class="r${g} ${sug===g?'sug':''}" data-g="${g}">${r}</button>`).join('')}</div>`;
   }
   app().innerHTML=`${head}<div class="card"><p class="mu" style="margin:0 0 8px;font-size:14px">${fmtName}</p>${qh}${body}</div><div class="row" style="margin-top:12px;justify-content:space-between"><button class="btn sm" id="quit">End session</button>${ph==='q'&&it.f!=='quick'?'<button class="btn sm" id="skip">Skip for now</button>':''}</div>`;
   bindStudy(c,it)}
@@ -378,7 +379,7 @@ function vLearn(){
   const rows=[1,2,3].map(l=>`<div class="card" style="margin-bottom:12px"><div class="row" style="justify-content:space-between">${lvChip(l)}<span class="mu" style="font-size:14px">${C.filter(c=>c.lvl===l&&cs(c.id).s!=='new').length}/${C.filter(c=>c.lvl===l).length} learned</span></div>
    <div class="tiles" style="margin-top:10px">${parts.map(([sj,p])=>{const f={lvl:l,subj:sj};if(p)f.part=p;const all=C.filter(c=>matches(c,f));if(!all.length)return'';const nw=all.filter(c=>cs(c.id).s==='new').length;
      return `<button class="tile" data-f='${esc(JSON.stringify(f))}'><b>${sj==='Patho'?'Pathology':'Pharma · '+p}</b><span>${all.length} questions · ${nw} new</span><div class="bar" style="margin-top:8px"><i style="width:${(all.length-nw)/all.length*100}%;background:var(--em)"></i></div></button>`}).join('')}</div></div>`).join('');
-  app().innerHTML=`<h2>First-time learning</h2><p class="mu">Each question: think or write first, reveal the lecturer's answer, then rate yourself. Sessions take 20 new questions and slip in due Level 1 repeats every 8 cards. Level 1 first.</p>${rows}`;
+  app().innerHTML=`<h2>First-time learning</h2><p class="mu">Each new question shows the lecturer's answer straight away: study it, say it back, then rate yourself. Recall tests (writing, blanks, flashcards) start when the card comes back for review. Sessions take 20 new questions and slip in due Level 1 repeats every 8 cards. Level 1 first.</p>${rows}`;
   document.querySelectorAll('.tile[data-f]').forEach(b=>b.onclick=()=>{const f=JSON.parse(b.dataset.f);startSession(learnItems(f),`Learn · Level ${f.lvl} · ${f.subj==='Patho'?'Pathology':f.part}`,{f})})}
 
 /* ---------- revise hub ---------- */
